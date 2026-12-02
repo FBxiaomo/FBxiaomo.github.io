@@ -27,9 +27,10 @@ const avatarSrc = avatarFile ? `/images/${avatarFile}` : null;
 const avatarSlot = { ring: 'inner', index: 3 } as const;
 const bilibiliUrl = `https://space.bilibili.com/${site.bilibiliUid}`;
 
-// 轮播里的项目卡：用 projects.ts 里 featured 的项目替换同名的占位卡
+// 轮播里的项目卡：featured 项目替换内圈的占位卡——
+// 工具按同名匹配，视频按 videos.ts 里 orbit 指定的概念卡（外圈始终保留原占位卡）
 const projectSlots = new Map(
-  projects.filter((p) => p.featured).map((p) => [p.name, p]),
+  projects.filter((p) => p.featured !== false).map((p) => [p.orbit ?? p.name, p]),
 );
 
 const cards = [
@@ -93,7 +94,16 @@ const rings = ['outer', 'inner'] as const;
               </span>
             ))}
             {isProject && project!.cover && (
-              <img class="tile-photo" src={project!.cover} alt={`${project!.name}封面`} width="360" height="360" loading="lazy" decoding="async" />
+              <img
+                class="tile-photo"
+                src={project!.cover}
+                alt={`${project!.name}封面`}
+                width="360"
+                height="360"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy={project!.cover.startsWith('http') ? 'no-referrer' : undefined}
+              />
             )}
             {isAvatar ? (
               <span class="tile-caption tile-caption-avatar" aria-hidden="true">
@@ -129,7 +139,7 @@ const rings = ['outer', 'inner'] as const;
     <h2></h2>
     <div class="popover-media" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg>
-      <img alt="" width="360" height="360" />
+      <img alt="" width="360" height="360" referrerpolicy="no-referrer" />
       {stats && (
         <div class="popover-stats">
           <strong>{fansText}</strong>
@@ -149,7 +159,7 @@ const rings = ['outer', 'inner'] as const;
     <div class="dialog-top"><h2 id="orbit-dialog-title"></h2><button class="dialog-close" type="button" aria-label="关闭">×</button></div>
     <div class="dialog-media" aria-label="图片">
       <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg>
-      <img alt="" width="360" height="360" />
+      <img alt="" width="360" height="360" referrerpolicy="no-referrer" />
     </div>
     <p class="dialog-description"></p>
   </div>
@@ -176,7 +186,7 @@ const rings = ['outer', 'inner'] as const;
   :global([data-theme='light']) .orbit-tile.project { background: #e7e0d5; }
   .orbit-tile:hover, .orbit-tile.held { z-index: 1; }
   .orbit-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; z-index: 2; }
-  .tile-caption { position: absolute; left: 0; top: 100%; width: 100%; min-width: 96px; margin-top: 9px; color: var(--fg-faint); font-size: 12px; line-height: 18px; text-align: left; letter-spacing: .15px; }
+  .tile-caption { position: absolute; left: 0; top: 100%; width: 100%; min-width: 96px; margin-top: 9px; color: var(--fg-faint); font-size: 12px; line-height: 18px; text-align: left; letter-spacing: .15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tile-caption-avatar { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; }
   .bili-badge { display: inline-flex; align-items: center; gap: 5px; color: var(--fg); font-size: 12px; line-height: 16px; letter-spacing: 0; white-space: nowrap; }
   .bili-badge svg { width: 13px; height: 13px; flex: none; color: #00aeec; }
@@ -383,8 +393,9 @@ const rings = ['outer', 'inner'] as const;
       media.classList.toggle('has-photo', !hasStats && Boolean(photo));
       if (!hasStats && photo) media.querySelector('img')!.src = photo;
       const href = card.el.dataset.href;
+      const isVideo = href != null && /bilibili\.com\/video\//.test(href);
       const isBili = href != null && href.includes('bilibili.com');
-      linkEl.textContent = isBili ? '去 B 站主页 ↗' : '查看内容 ↗';
+      linkEl.textContent = isVideo ? '去看视频 ↗' : isBili ? '去 B 站主页 ↗' : '查看内容 ↗';
       if (href) {
         linkEl.href = href;
         if (href.startsWith('http')) { linkEl.target = '_blank'; linkEl.rel = 'noopener noreferrer'; }

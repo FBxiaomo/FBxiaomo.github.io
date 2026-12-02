@@ -5,6 +5,7 @@ import { projects } from '@/data/projects';
 
 const groups = [
   { key: 'active', title: '在做的事' },
+  { key: 'video', title: '视频' },
   { key: 'wip', title: '进行中' },
   { key: 'archived', title: '归档' },
 ] as const;
@@ -12,7 +13,10 @@ const groups = [
 const grouped = groups
   .map((g) => ({
     ...g,
-    items: projects.filter((p) => (p.status ?? 'active') === g.key),
+    items:
+      g.key === 'video'
+        ? projects.filter((p) => p.kind === 'video')
+        : projects.filter((p) => p.kind !== 'video' && (p.status ?? 'active') === g.key),
   }))
   .filter((g) => g.items.length > 0);
 ---
@@ -21,7 +25,7 @@ const grouped = groups
   <div class="wrap page">
     <header class="page-head reveal">
       <h1>作品</h1>
-      <p>一些自己写的工具、做的站点，还有没做完的东西。</p>
+      <p>一些自己写的工具、做的站点、拍的视频，还有没做完的东西。</p>
     </header>
 
     {grouped.map((g) => (

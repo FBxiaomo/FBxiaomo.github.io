@@ -10,6 +10,7 @@ Astro 静态个人网站，部署在 GitHub Pages。文章统一在 `FBxiaomo/St
 | --- | --- |
 | 站名、简介、头像、社交链接、备案号 | `src/data/site.ts` |
 | 作品卡片（外链跳转） | `src/data/projects.ts` |
+| 视频作品（B 站） | `src/data/videos.ts`（加 BV 号后跑 `pnpm sync:videos`，标题封面自动抓） |
 | 友链 | `src/data/friends.ts` |
 | 关于页正文 | `src/pages/about.astro` |
 | 域名（SEO / RSS / sitemap 用） | `astro.config.mjs` 里的 `site` |
@@ -182,6 +183,7 @@ git push -u origin main
 │  ├─ content.config.ts           文章 frontmatter 的类型定义
 │  ├─ data/site.ts                站点信息
 │  ├─ data/projects.ts            作品卡片
+│  ├─ data/videos.ts              B 站视频清单（BV 号）
 │  ├─ components/                 Header / Footer / 卡片 / 列表
 │  ├─ layouts/BaseLayout.astro    HTML 骨架 + SEO + 主题
 │  ├─ pages/                      每个文件就是一个页面
@@ -209,6 +211,9 @@ git push -u origin main
 
 **Q：想加一个新页面？**
 在 `src/pages/` 下新建 `.astro` 文件，文件名就是路径。
+
+**Q：想加一个 B 站视频作品？**
+在 `src/data/videos.ts` 里补一条：`bvid` 填视频地址里那串 `BV…`，`desc` 写一句话介绍。然后跑 `pnpm sync:videos` —— 标题、封面、时长会自动从 B 站抓下来（封面只存 URL，不下载图片；卡片会自动带 `no-referrer` 绕开防盗链），视频会出现在作品页「视频」分组、首页轮播，以及关于页轨道（`orbit` 字段指定替换哪张概念卡，别填 `随手拍`——那个位置被 B 站头像占用）。CI 每 6 小时部署前也会自动刷新一次封面。
 
 **Q：想让某个作品卡片跳到自己另一个站？**
 改 `src/data/projects.ts`，`href` 填完整 URL，`external: true`。

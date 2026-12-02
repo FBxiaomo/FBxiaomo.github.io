@@ -1,9 +1,11 @@
 ---
-import { statusLabel, type Project } from '@/data/projects';
+import { formatDuration, statusLabel, type Project } from '@/data/projects';
 
 interface Props { project: Project; }
 const { project } = Astro.props;
 const isExternal = project.external ?? /^https?:\/\//.test(project.href);
+// B 站封面等远程图带防盗链：不带 referrer 才放行
+const coverPolicy = project.cover?.startsWith('http') ? 'no-referrer' : undefined;
 ---
 
 <a
@@ -15,7 +17,10 @@ const isExternal = project.external ?? /^https?:\/\//.test(project.href);
 >
   {project.cover && (
     <div class="card-cover">
-      <img src={project.cover} alt={project.name + ' 封面'} loading="lazy" />
+      <img src={project.cover} alt={project.name + ' 封面'} loading="lazy" referrerpolicy={coverPolicy} />
+      {project.kind === 'video' && project.duration != null && (
+        <span class="dur">{formatDuration(project.duration)}</span>
+      )}
     </div>
   )}
   <div class="card-head">
@@ -37,6 +42,7 @@ const isExternal = project.external ?? /^https?:\/\//.test(project.href);
 
 <style>
   .card-cover {
+    position: relative;
     margin: -20px -20px 4px;
     border-radius: var(--radius) var(--radius) 0 0;
     overflow: hidden;
@@ -47,6 +53,18 @@ const isExternal = project.external ?? /^https?:\/\//.test(project.href);
     height: 150px;
     object-fit: cover;
     display: block;
+  }
+  .dur {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    background: rgba(0, 0, 0, .55);
+    padding: 2px 7px;
+    border-radius: 6px;
   }
   .card {
     display: flex;

@@ -35,6 +35,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # 每 6 小时部署前顺手刷新 B 站视频封面快照；接口连不上时沿用仓库里的旧快照
+      - name: Refresh Bilibili video covers
+        run: pnpm sync:videos
+        continue-on-error: true
+
       - name: Build
         env:
           GITHUB_TOKEN: ${{ github.token }}
