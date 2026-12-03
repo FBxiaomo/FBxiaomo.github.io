@@ -28,7 +28,7 @@ export type Project = {
   kind?: 'video';
   /** 视频时长（秒），封面右下角的角标 */
   duration?: number;
-  /** 视频在关于页轨道里替换的概念卡标题（见 AboutOrbit 的 cards 列表） */
+  /** 作品（工具或视频均可）在关于页轨道里替换的概念卡标题（见 AboutOrbit 的 cards 列表） */
   orbit?: string;
 };
 
@@ -52,6 +52,18 @@ const snapshot = videoSnapshot as Record<string, VideoSnapshotEntry>;
 
 /** 工具 / 站点类作品：手工维护 */
 const toolProjects: Project[] = [
+  {
+    name: '末时钟 Morrow',
+    desc: '低干扰全屏时钟：四种场景、实时天气氛围与专注计时，可安装为桌面应用。',
+    href: 'https://fbxiaomo.github.io/Morrow/landing.html',
+    tags: ['Web', '时钟', '专注'],
+    status: 'active',
+    external: true,
+    featured: true,
+    cover: '/images/morrow-cover.svg',
+    preview: '/images/morrow-shot.webp',
+    orbit: '开源项目',
+  },
   {
     name: '数码图鉴',
     desc: '手机 · 充电宝 · 充电器 · 处理器参数图鉴，液态玻璃 UI，支持拼音与别名搜索。',

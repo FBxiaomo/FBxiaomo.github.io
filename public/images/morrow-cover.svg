@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 150">
+  <!-- 末时钟 Morrow 品牌标：源自 Morrow 仓库 public/horloge-mark.svg（40x40 方形图标）。
+       为适配博客卡片封面的横向裁切（object-fit:cover），放在 320x150 深蓝画布上完整居中，
+       左右以品牌底色 #101b25 填充，保证时钟图形在任何宽度下都不被裁剪。 -->
+  <rect width="320" height="150" fill="#101b25"/>
+  <g transform="translate(110 25) scale(2.5)">
+    <rect width="40" height="40" rx="10" fill="#101b25"/>
+    <path d="M32 20A12 12 0 1 1 20 8" stroke="#edf1eb" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M20 12.5V20H26" stroke="#edf1eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="29.5" cy="10.5" r="2.1" fill="#edf1eb"/>
+  </g>
+</svg>
